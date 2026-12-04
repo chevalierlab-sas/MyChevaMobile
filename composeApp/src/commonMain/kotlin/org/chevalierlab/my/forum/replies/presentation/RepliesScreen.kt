@@ -26,9 +26,15 @@ import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
+import org.chevalierlab.my.forum.core.domain.Forum
+import org.chevalierlab.my.forum.main.domain.models.UserDataOnly
+import org.chevalierlab.my.forum.main.domain.models.UserOnly
 import org.chevalierlab.my.forum.main.presentation.ForumUi
+import org.chevalierlab.my.forum.replies.domain.Replies
 import org.chevalierlab.my.forum.replies.presentation.component.PostCard
 import org.chevalierlab.my.forum.replies.presentation.component.RepliesCard
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -150,6 +156,52 @@ fun RepliesScreen(
                     }
                 }
             }
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun RepliesScreenPrev() {
+    val author = UserOnly(
+        id = 1,
+        name = "raka.pratama",
+        profileUrl = "",
+        data = UserDataOnly(
+            fullName = "Raka Pratama",
+            nim = "1301223045",
+            email = "raka.pratama@student.telkomuniversity.ac.id",
+            major = "S1 Teknik Informatika",
+            faculty = "Informatika",
+            division = 1,
+        ),
+    )
+    MyChevaTheme {
+        RepliesScreen(
+            state = RepliesState(
+                post = Forum(
+                    id = "1",
+                    profileUrl = "",
+                    user = author,
+                    time = "2026-12-04T10:00:00Z",
+                    content = "Ada yang sudah mencoba Compose Multiplatform terbaru untuk proyek study group?",
+                    comment = "1",
+                ),
+                totalComment = 1,
+                replies = listOf(
+                    Replies(
+                        id = 1,
+                        userId = 2,
+                        forumId = 1,
+                        content = "Sudah, integrasi Navigation dan Koin-nya terasa jauh lebih rapi.",
+                        user = author.copy(id = 2, name = "nadia.putri"),
+                        time = "2026-12-04T11:00:00Z",
+                    ),
+                ),
+            ),
+            onEvent = {},
+            onNavigateBack = {},
+            forumId = "1",
         )
     }
 }

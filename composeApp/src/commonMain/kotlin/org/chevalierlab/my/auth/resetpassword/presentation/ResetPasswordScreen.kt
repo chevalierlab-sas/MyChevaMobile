@@ -32,9 +32,11 @@ import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.ChevaOrange
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.core.ui.theme.NeutralWhite
 import org.chevalierlab.my.core.ui.theme.Primary950
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Duration.Companion.seconds
 
 
@@ -141,5 +143,17 @@ fun ResetPasswordScreen(
                 Spacer(modifier = Modifier.height(32.dp))
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun ResetPasswordScreenPrev() {
+    MyChevaTheme {
+        ResetPasswordScreen(
+            state = ResetPasswordState(emailText = "raka@student.telkomuniversity.ac.id"),
+            onEvent = {},
+            onNavigateBack = {},
+        )
     }
 }

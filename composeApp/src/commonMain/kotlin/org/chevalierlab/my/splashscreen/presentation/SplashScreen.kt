@@ -15,7 +15,9 @@ import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chevalier_logo
 import org.chevalierlab.my.core.navigation.LoginScreen
 import org.chevalierlab.my.core.navigation.MainGraph
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun SplashScreen(
@@ -45,5 +47,17 @@ fun SplashScreen(
                 contentDescription = "Chevalier Lab"
             )
         }
+    }
+}
+
+@Preview
+@Composable
+private fun SplashScreenPrev() {
+    MyChevaTheme {
+        SplashScreen(
+            state = SplashScreenState(),
+            onNavigate = {},
+            onEvent = {},
+        )
     }
 }

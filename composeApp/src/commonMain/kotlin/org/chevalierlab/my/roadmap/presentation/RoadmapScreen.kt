@@ -25,8 +25,10 @@ import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.roadmap.presentation.component.RoadMapCard
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -140,5 +142,38 @@ fun SharedTransitionScope.RoadMapScreen(
                 }
             }
         )
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Preview
+@Composable
+private fun RoadMapScreenPrev() {
+    MyChevaTheme {
+        SharedTransitionLayout {
+            AnimatedContent(targetState = Unit, label = "RoadMapPreview") {
+                RoadMapScreen(
+                    state = RoadMapState(
+                        isLoading = false,
+                        roadMaps = listOf(
+                            RoadMapUi(
+                                divisionId = 1,
+                                title = "Fundamental Kotlin & OOP",
+                                desc = "Memahami sintaks dasar Kotlin, null safety, dan prinsip OOP.",
+                            ),
+                            RoadMapUi(
+                                divisionId = 1,
+                                title = "Jetpack Compose UI",
+                                desc = "Membangun antarmuka deklaratif dengan Material 3.",
+                            ),
+                        ),
+                    ),
+                    onEvent = {},
+                    animationVisibility = this,
+                    onNavigateBack = {},
+                    divisionId = "1",
+                )
+            }
+        }
     }
 }

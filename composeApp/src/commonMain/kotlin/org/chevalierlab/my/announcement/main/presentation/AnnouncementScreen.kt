@@ -26,7 +26,9 @@ import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -159,5 +161,36 @@ fun SharedTransitionScope.AnnouncementScreen(
                 }
             }
         )
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Preview
+@Composable
+private fun AnnouncementScreenPrev() {
+    MyChevaTheme {
+        SharedTransitionLayout {
+            AnimatedContent(targetState = Unit, label = "AnnouncementPreview") {
+                AnnouncementScreen(
+                    state = AnnouncementState(
+                        isLoading = false,
+                        announcements = listOf(
+                            AnnouncementUi(
+                                id = "1",
+                                profileUrl = "",
+                                username = "chevalierlab",
+                                time = "2026-12-04T10:00:00Z",
+                                title = "Jadwal Study Group Minggu Ini",
+                                content = "Jangan lupa hadir di pertemuan minggu ini di Lab Chevalier TULT Lt. 6.",
+                                isBookmarked = true,
+                            ),
+                        ),
+                    ),
+                    onEvent = {},
+                    onNavigate = {},
+                    animatedContentScope = this,
+                )
+            }
+        }
     }
 }

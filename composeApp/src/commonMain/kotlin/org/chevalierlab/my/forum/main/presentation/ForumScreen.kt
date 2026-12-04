@@ -28,11 +28,16 @@ import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary50
 import org.chevalierlab.my.core.ui.theme.Primary500
+import org.chevalierlab.my.forum.core.domain.Forum
+import org.chevalierlab.my.forum.main.domain.models.UserDataOnly
+import org.chevalierlab.my.forum.main.domain.models.UserOnly
 import org.chevalierlab.my.forum.main.presentation.component.ForumPostCard
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -168,5 +173,48 @@ fun SharedTransitionScope.ForumScreen(
                 }
             }
         )
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Preview
+@Composable
+private fun ForumScreenPrev() {
+    val sampleUser = UserOnly(
+        id = 1,
+        name = "raka.pratama",
+        profileUrl = "",
+        data = UserDataOnly(
+            fullName = "Raka Pratama",
+            nim = "1301223045",
+            email = "raka.pratama@student.telkomuniversity.ac.id",
+            major = "S1 Teknik Informatika",
+            faculty = "Informatika",
+            division = 1,
+        ),
+    )
+    MyChevaTheme {
+        SharedTransitionLayout {
+            AnimatedContent(targetState = Unit, label = "ForumPreview") {
+                ForumScreen(
+                    state = ForumState(
+                        isLoading = false,
+                        forums = listOf(
+                            Forum(
+                                id = "1",
+                                profileUrl = "",
+                                user = sampleUser,
+                                time = "2026-12-04T10:00:00Z",
+                                content = "Ada yang sudah mencoba Compose Multiplatform terbaru untuk proyek study group?",
+                                comment = "3",
+                            ),
+                        ),
+                    ),
+                    onEvent = {},
+                    onNavigate = {},
+                    animatedContentScope = this,
+                )
+            }
+        }
     }
 }

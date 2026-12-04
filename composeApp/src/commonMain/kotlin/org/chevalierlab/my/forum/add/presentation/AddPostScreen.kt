@@ -22,10 +22,12 @@ import org.chevalierlab.my.core.ui.components.LargeTopBar
 import org.chevalierlab.my.core.ui.components.PlainTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.core.ui.theme.Neutral300
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral700
 import org.chevalierlab.my.core.ui.theme.Primary500
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -140,6 +142,18 @@ fun AddPostScreen(
                     }
                 }
             }
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun AddPostScreenPrev() {
+    MyChevaTheme {
+        AddPostScreen(
+            state = AddPostForumState(postText = "Bagaimana cara setup Ktor client di KMP?"),
+            onEvent = {},
+            onNavigateBack = {},
         )
     }
 }

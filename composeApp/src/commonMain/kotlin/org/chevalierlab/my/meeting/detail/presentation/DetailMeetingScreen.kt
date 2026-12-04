@@ -4,10 +4,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +24,7 @@ import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.ChevaSpacing
 import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.meeting.detail.presentation.component.MeetingInfoCard
+import org.chevalierlab.my.meeting.detail.presentation.components.DescriptionSection
 import org.chevalierlab.my.meeting.main.presentation.MeetingUi
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -139,28 +138,6 @@ fun DetailMeetingScreen(
                     }
                 }
             },
-        )
-    }
-}
-
-@Composable
-fun DescriptionSection(
-    description: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterSm),
-    ) {
-        Text(
-            text = "Deskripsi",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Text(
-            text = description.ifBlank { "-" },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

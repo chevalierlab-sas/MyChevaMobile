@@ -1,7 +1,9 @@
 package org.chevalierlab.my.attendance.presentation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -46,8 +48,10 @@ import mychevamobile.composeapp.generated.resources.code_scan_square
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -166,4 +170,22 @@ fun SharedTransitionScope.AttendanceScreen(
         }
     }
 
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Preview
+@Composable
+private fun AttendanceScreenPrev() {
+    MyChevaTheme {
+        SharedTransitionLayout {
+            AnimatedContent(targetState = Unit, label = "AttendancePreview") {
+                AttendanceScreen(
+                    state = AttendanceState(),
+                    onEvent = {},
+                    onNavigateBack = {},
+                    animatedContentScope = this,
+                )
+            }
+        }
+    }
 }
