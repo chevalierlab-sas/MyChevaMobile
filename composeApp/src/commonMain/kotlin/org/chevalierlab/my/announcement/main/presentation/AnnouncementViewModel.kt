@@ -23,10 +23,20 @@ class AnnouncementViewModel(
 ) : ViewModel() {
 
     private val _token = repository.getToken()
+    private val _bookmarks = repository.loadAnnouncements()
     private val _state = MutableStateFlow(AnnouncementState())
-    val state = combine(_token, _state) { token, state ->
-        state.copy(token = token)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),
+    val state = combine(_token, _bookmarks, _state) { token, bookmarks, state ->
+        val bookmarkedIds = bookmarks.map { it.id.toString() }.toSet()
+        val syncedAnnouncements = state.announcements.map { announcement ->
+            announcement.copy(isBookmarked = announcement.id in bookmarkedIds)
+        }
+        state.copy(
+            token = token,
+            announcements = syncedAnnouncements,
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
         AnnouncementState()
     )
 
@@ -34,12 +44,18 @@ class AnnouncementViewModel(
         when (event) {
             AnnouncementEvent.OnClearState -> clearState()
 
-            is AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
+            is AnnouncementEvent.OnAddBookmark -> toggleBookmark(event.announcement)
 
             is AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
 
+            is AnnouncementEvent.OnFilterSelected -> selectFilter(event.filter)
+
             AnnouncementEvent.OnRefresh -> refresh()
         }
+    }
+
+    private fun selectFilter(filter: AnnouncementFilter) {
+        _state.update { it.copy(selectedFilter = filter) }
     }
 
     private fun refresh() {
@@ -68,20 +84,29 @@ class AnnouncementViewModel(
         }
     }
 
-    private fun addBookmark(announcement: Announcement) {
+    private fun toggleBookmark(announcement: Announcement) {
         viewModelScope.launch(Dispatchers.IO) {
-            val save = repository.addBookmark(announcement)
-            if (save)
+            val success = if (announcement.isBookmarked) {
+                repository.removeBookmark(announcement)
+            } else {
+                repository.addBookmark(announcement)
+            }
+            if (success) {
+                val message = if (announcement.isBookmarked) {
+                    "Dihapus dari tersimpan."
+                } else {
+                    "Berhasil disimpan ke tersimpan."
+                }
+                _state.update {
+                    it.copy(notificationMessage = UiText.DynamicString(message))
+                }
+            } else {
                 _state.update {
                     it.copy(
-                        notificationMessage = UiText.DynamicString("Successfully saved to bookmark.")
+                        notificationMessage = UiText.DynamicString("Gagal memperbarui tersimpan."),
+                        isRequestError = true
                     )
                 }
-            else _state.update {
-                it.copy(
-                    notificationMessage = UiText.DynamicString("Can't save to bookmark"),
-                    isRequestError = true
-                )
             }
         }
     }
