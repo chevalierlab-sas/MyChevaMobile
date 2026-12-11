@@ -6,5 +6,6 @@ data class UserDataOnly(
     val email: String,
     val major: String,
     val faculty: String,
-    val division: Int
+    val division: Int,
+    val divisionName: String = "",
 )

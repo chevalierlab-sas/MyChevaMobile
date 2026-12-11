@@ -64,6 +64,7 @@ fun UserItemWithDataOnly.toDomain(): UserOnly {
             major = major ?: "",
             faculty = faculty ?: "",
             division = divisionId ?: 0,
+            divisionName = divisionName.orEmpty(),
         )
     )
 }

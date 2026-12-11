@@ -8,12 +8,14 @@ import org.chevalierlab.my.core.network.utils.onError
 import org.chevalierlab.my.core.network.utils.onSuccess
 import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.core.ui.utils.asUiText
+import org.chevalierlab.my.forum.core.domain.Forum
 import org.chevalierlab.my.forum.main.domain.ForumRepository
 
 class ForumViewModel(
     private val repository: ForumRepository,
 ) : ViewModel() {
 
+    private var allForums: List<Forum> = emptyList()
     private val _token = repository.getToken()
     private val _state = MutableStateFlow(ForumState())
     val state = combine(_token, _state) { token, state ->
@@ -36,10 +38,11 @@ class ForumViewModel(
         _state.update { it.copy(isRefreshing = true) }
         repository.getForums(token)
             .onSuccess { result ->
+                allForums = result.reversed()
                 _state.update {
                     it.copy(
                         isRefreshing = false,
-                        forums = result.reversed(),
+                        forums = allForums,
                         searchText = ""
                     )
                 }
@@ -56,10 +59,13 @@ class ForumViewModel(
     }
 
     private fun clearFilter() {
-        loadForums(state.value.token)
+        if (allForums.isEmpty() && state.value.token.isNotBlank()) {
+            loadForums(state.value.token)
+        }
         _state.update {
             it.copy(
                 searchText = "",
+                forums = allForums,
             )
         }
     }
@@ -76,14 +82,22 @@ class ForumViewModel(
     }
 
     private fun searchForums(value: String) {
-        _state.update { it.copy(searchText = value) }
-        val searched = state.value.forums.filter { forumsItem ->
-            forumsItem.user.name.contains(value) || forumsItem.content.contains(value)
-        }
         _state.update {
             it.copy(
-                forums = searched
+                searchText = value,
+                forums = filterForums(allForums, value),
             )
+        }
+    }
+
+    private fun filterForums(forums: List<Forum>, query: String): List<Forum> {
+        val trimmedQuery = query.trim()
+        if (trimmedQuery.isEmpty()) return forums
+        return forums.filter { forum ->
+            forum.user.name.contains(trimmedQuery, ignoreCase = true) ||
+                forum.user.data.fullName.contains(trimmedQuery, ignoreCase = true) ||
+                forum.user.data.divisionName.contains(trimmedQuery, ignoreCase = true) ||
+                forum.content.contains(trimmedQuery, ignoreCase = true)
         }
     }
 
@@ -91,10 +105,11 @@ class ForumViewModel(
         _state.update { it.copy(isLoading = true) }
         repository.getForums(token)
             .onSuccess { result ->
-                _state.update {
-                    it.copy(
+                allForums = result.reversed()
+                _state.update { current ->
+                    current.copy(
                         isLoading = false,
-                        forums = result.reversed()
+                        forums = filterForums(allForums, current.searchText),
                     )
                 }
             }
